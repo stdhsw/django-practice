@@ -32,6 +32,28 @@
       "cwd": "${workspaceFolder}/ch01/example",
       "django": true,
       "justMyCode": true
+    },
+    {
+      "name": "ch02 practice",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "${workspaceFolder}/ch02/practice/.venv/bin/python",
+      "program": "${workspaceFolder}/ch02/practice/manage.py",
+      "args": ["runserver", "8000"],
+      "cwd": "${workspaceFolder}/ch02/practice",
+      "django": true,
+      "justMyCode": true
+    },
+    {
+      "name": "ch02 example",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "${workspaceFolder}/ch02/example/.venv/bin/python",
+      "program": "${workspaceFolder}/ch02/example/manage.py",
+      "args": ["runserver", "8001"],
+      "cwd": "${workspaceFolder}/ch02/example",
+      "django": true,
+      "justMyCode": true
     }
   ]
 }
