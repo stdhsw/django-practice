@@ -12,6 +12,7 @@ Django를 장(chapter)별로 연습하는 저장소다.
 │   └── launch.json   # 장별 example/practice 디버그 설정 (F5 실행)
 ├── docs/       # 학습 정리 문서
 │   ├── DJANGO_STRUCTURE.md   # Django 프로젝트 구조와 요청 흐름 정리
+│   ├── DJANGO_COMMANDS.md    # 자주 쓰는 Django 명령어 정리
 │   └── VSCODE_DEBUGGING.md   # VS Code 브레이크포인트 디버깅 방법
 ├── ch01/
 │   ├── README.md   # 환경 구성 방법
