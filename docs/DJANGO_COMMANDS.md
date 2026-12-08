@@ -107,6 +107,84 @@ uv run python manage.py help runserver
 uv run python -m django --version
 ```
 
+## 그 밖의 명령
+
+이 저장소의 실습에서는 쓰지 않지만 알아 두면 좋은 명령이다.
+
+### 데이터 다루기
+
+```bash
+# blog 앱의 DB 데이터를 JSON 파일로 내보내기
+uv run python manage.py dumpdata blog > blog.json
+
+# dumpdata 로 내보낸 파일(fixture)을 DB 에 넣기
+uv run python manage.py loaddata blog.json
+
+# 테이블은 두고 데이터만 모두 지우기 (되돌릴 수 없으니 주의)
+uv run python manage.py flush
+
+# 이미 있는 DB 테이블을 읽어 models.py 코드를 만들어 출력
+uv run python manage.py inspectdb
+```
+
+### 마이그레이션 되돌리기와 정리
+
+```bash
+# blog 앱을 0001 번 마이그레이션 상태로 되돌리기
+uv run python manage.py migrate blog 0001
+
+# blog 앱의 마이그레이션을 모두 되돌리기 (테이블이 삭제된다)
+uv run python manage.py migrate blog zero
+
+# 0001 부터 0004 까지 쌓인 마이그레이션 파일을 하나로 합치기
+uv run python manage.py squashmigrations blog 0004
+
+# 마이그레이션 파일 하나를 더 짧게 정리하기
+uv run python manage.py optimizemigration blog 0002
+```
+
+### 배포와 정적 파일
+
+```bash
+# CSS, JS 같은 정적 파일을 STATIC_ROOT 폴더 한곳으로 모으기 (배포할 때 사용)
+uv run python manage.py collectstatic
+
+# 정적 파일이 실제로 어느 폴더에 있는지 찾기
+uv run python manage.py findstatic css/style.css
+
+# 배포에 필요한 보안 설정(DEBUG, SECRET_KEY 등)까지 검사
+uv run python manage.py check --deploy
+```
+
+### 설정 확인과 기타
+
+```bash
+# Django 기본값과 다른 설정만 보기
+uv run python manage.py diffsettings
+
+# 만료된 로그인 세션을 DB 에서 지우기
+uv run python manage.py clearsessions
+
+# DB 를 캐시 저장소로 쓸 때 캐시 테이블 만들기
+uv run python manage.py createcachetable
+
+# 이메일 설정이 맞는지 테스트 메일 보내기
+uv run python manage.py sendtestemail you@example.com
+
+# 다국어 번역 파일(.po) 만들기, 컴파일하기(.mo)
+uv run python manage.py makemessages -l ko
+uv run python manage.py compilemessages
+
+# fixture 데이터를 넣은 임시 DB 로 서버 띄우기 (실제 DB 는 건드리지 않음)
+uv run python manage.py testserver blog.json
+```
+
+### 패키지가 추가하는 명령
+
+패키지를 설치하고 `INSTALLED_APPS`에 등록하면 명령이 늘어난다.
+예를 들어 djangorestframework 의 `rest_framework.authtoken`을 등록하면 `drf_create_token` 명령이 생긴다.
+지금 쓸 수 있는 전체 목록은 `uv run python manage.py help`로 확인한다.
+
 ## 장별로 쓰는 명령
 
 | 장 | 주로 쓰는 명령 |
