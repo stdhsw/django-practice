@@ -29,8 +29,6 @@ uv run python manage.py startapp hello
 uv run python manage.py runserver
 ```
 
-> 앱을 만든 뒤에는 `config/settings.py`의 `INSTALLED_APPS`에 `"hello"`를 추가한다.
-
 ## 생성 후 구조
 
 ```
@@ -42,6 +40,21 @@ practice/
 ├── config/          # 프로젝트 설정 (settings.py, urls.py 등)
 └── hello/           # 앱 (views.py, urls.py 등)
 ```
+
+## 작업할 파일
+
+환경 구성이 끝나면 아래 4개 파일을 순서대로 작업한다.
+
+| 순서 | 구분 | 파일 | 할 일 |
+|---|---|---|---|
+| 1 | 수정 | `config/settings.py` | `INSTALLED_APPS`에 `'hello'` 추가 |
+| 2 | 수정 | `hello/views.py` | `Hello, World!`를 돌려주는 `hello_world` 함수 작성 |
+| 3 | 생성 | `hello/urls.py` | `path('', views.hello_world)`로 URL과 View 연결 |
+| 4 | 수정 | `config/urls.py` | `path('', include('hello.urls'))` 추가 |
+
+**이 순서인 이유**: 연결되는 쪽을 먼저 만들고 연결하는 쪽을 나중에 만든다. 3번은 2번의 함수를 가져오고, 4번은 3번 파일을 가리키므로 순서를 바꾸면 서버를 띄울 때 에러가 난다.
+
+나머지 파일(`manage.py`, `asgi.py`, `wsgi.py`, `admin.py`, `apps.py`, `models.py`, `tests.py`, `__init__.py`)은 자동 생성된 그대로 둔다.
 
 ## example 실행
 

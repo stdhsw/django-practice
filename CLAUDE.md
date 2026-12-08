@@ -8,6 +8,11 @@ Django를 장(chapter)별로 연습하는 저장소다.
 ```
 1_django_practice/
 ├── CLAUDE.md
+├── .vscode/
+│   └── launch.json   # 장별 example/practice 디버그 설정 (F5 실행)
+├── docs/       # 학습 정리 문서
+│   ├── DJANGO_STRUCTURE.md   # Django 프로젝트 구조와 요청 흐름 정리
+│   └── VSCODE_DEBUGGING.md   # VS Code 브레이크포인트 디버깅 방법
 ├── ch01/
 │   ├── README.md   # 환경 구성 방법
 │   ├── example/    # Claude가 작성하는 참고 프로젝트
@@ -65,4 +70,7 @@ Django를 장(chapter)별로 연습하는 저장소다.
   """
   ```
 - 각 장 디렉토리(`chNN/`)에는 환경 구성 방법을 적은 `README.md`를 둔다. 명령어마다 짧은 한국어 주석을 단다.
+- 각 장의 `README.md`에는 "작업할 파일" 섹션을 두고, `practice`에서 새로 만들거나 고쳐야 하는 파일을 작업 순서대로 적는다. 파일마다 생성/수정 구분, 할 일, 그 순서인 이유를 짧게 쓴다. 자동 생성된 그대로 두는 파일은 따로 한 줄로 알린다. 이 섹션은 그 장의 `example`을 만들 때 함께 작성한다.
+- 새 장의 `example`을 만들면 `.vscode/launch.json`에 그 장의 `practice`(포트 8000)와 `example`(포트 8001) 디버그 설정을 추가한다. 포트가 기본값(8000)이어도 `args`에 포트 번호를 명시한다.
+- 개념 설명이나 학습 정리 문서는 `docs/`에 마크다운으로 만들고, 새 문서를 추가하면 위 디렉토리 구조에도 적는다.
 - 사용자가 `practice` 코드의 리뷰를 요청하면 `example`과 비교해 차이점과 개선점을 설명한다.
